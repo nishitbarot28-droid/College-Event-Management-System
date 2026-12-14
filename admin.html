@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Admin Dashboard | CampusConnect{% endblock %}
+{% block content %}<div class="section-head"><div><span class="eyebrow">CONTROL CENTER</span><h1>Admin dashboard</h1></div><a href="{{ url_for('admin_logout') }}">Log out</a></div>
+<section class="form-card"><h2>Add a new event</h2><form method="post" action="{{ url_for('add_event') }}" class="admin-form">
+<label>Event title<input name="title" required></label><label>Category<input name="category" required placeholder="Technology / Cultural"></label>
+<label>Date<input type="date" name="event_date" required></label><label>Time<input type="time" name="event_time" required></label>
+<label>Venue<input name="venue" required></label><label>Capacity<input type="number" name="capacity" min="1" value="100" required></label>
+<label class="full">Description<textarea name="description" required rows="3"></textarea></label><button class="button">Publish event</button></form></section>
+<h2>Events</h2><div class="table-wrap"><table><tr><th>Event</th><th>Date</th><th>Registrations</th><th>Action</th></tr>
+{% for e in events %}<tr><td>{{ e.title }}</td><td>{{ e.event_date }}</td><td>{{ e.registered }}/{{ e.capacity }}</td><td><form method="post" action="{{ url_for('delete_event',event_id=e.id) }}" onsubmit="return confirm('Delete this event and its registrations?')"><button class="danger">Delete</button></form></td></tr>{% endfor %}</table></div>
+<h2>Student registrations</h2><div class="table-wrap"><table><tr><th>Name</th><th>Event</th><th>Email</th><th>Phone</th><th>Student ID</th></tr>
+{% for r in registrations %}<tr><td>{{ r.name }}</td><td>{{ r.event_title }}</td><td>{{ r.email }}</td><td>{{ r.phone }}</td><td>{{ r.student_id }}</td></tr>{% else %}<tr><td colspan="5">No registrations yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CampusConnect | College Events{% endblock %}</title>
+<meta name="description" content="Discover college events, explore campus activities and register online with CampusConnect.">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body><nav class="nav"><a class="brand" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='indrashil-logo.png') }}" alt="Indrashil University logo"><span>Indrashil University<br><small>College Events</small></span></a>
+<div><a href="{{ url_for('home') }}">Events</a><a href="{{ url_for('admin_login') }}">Admin</a></div></nav>
+<main class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}
+<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer>Indrashil University · College Event Management System · Mini Project</footer></body></html>
