@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ event.title }} | CampusConnect{% endblock %}
+{% block content %}<a class="back" href="{{ url_for('home') }}">← All events</a>
+<div class="detail"><span class="tag">{{ event.category }}</span><h1>{{ event.title }}</h1><p>{{ event.description }}</p>
+<div class="meta large">📅 {{ event.event_date }} &nbsp; · &nbsp; ◷ {{ event.event_time }} &nbsp; · &nbsp; ⌖ {{ event.venue }}</div>
+<p class="muted">{{ event.registered }} of {{ event.capacity }} seats registered</p></div>
+<section class="form-card"><span class="eyebrow">SAVE YOUR SPOT</span><h2>Event registration</h2>
+<form method="post" action="{{ url_for('register', event_id=event.id) }}">
+<label>Full name<input name="name" required maxlength="100" placeholder="Your name"></label>
+<label>College email<input type="email" name="email" required maxlength="150" placeholder="you@example.com"></label>
+<label>Phone number<input name="phone" required maxlength="20" placeholder="Your phone number"></label>
+<label>Student ID<input name="student_id" required maxlength="50" placeholder="Your student ID"></label>
+<button class="button" type="submit">Register for event →</button></form></section>{% endblock %}
