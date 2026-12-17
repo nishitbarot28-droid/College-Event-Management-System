@@ -1,0 +1,11 @@
+<!doctype html>{% extends "base.html" %}{% block content %}
+<section class="hero"><span class="eyebrow">INDRASHIL UNIVERSITY · CAMPUS EVENTS</span>
+<h1>Discover what’s<br><em>happening on campus.</em></h1>
+<p>Find events, meet your community and make your college life memorable.</p>
+<a class="button" href="#events">Explore events ↓</a></section>
+<div class="section-head" id="events"><div><span class="eyebrow">THE CAMPUS CALENDAR</span><h2>Upcoming events</h2></div><span class="muted">{{ events|length }} events listed</span></div>
+<div class="grid">{% for e in events %}
+<article class="card"><div class="card-top"><span class="tag">{{ e.category }}</span><span class="date">{{ e.event_date }}</span></div>
+<h3>{{ e.title }}</h3><p>{{ e.description }}</p><div class="meta">◷ {{ e.event_time }} &nbsp; · &nbsp; ⌖ {{ e.venue }}</div>
+<div class="card-bottom"><span>{{ e.registered }}/{{ e.capacity }} registered</span><a href="{{ url_for('event_detail', event_id=e.id) }}">View & register →</a></div></article>
+{% else %}<p>No events yet. Check back soon.</p>{% endfor %}</div>{% endblock %}
